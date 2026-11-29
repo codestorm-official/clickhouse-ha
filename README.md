@@ -2,6 +2,8 @@
 
 A replicated ClickHouse cluster with 1 shard, 2 replicas, and a 3-node Keeper ensemble. Built for production analytics workloads that need fault-tolerant columnar storage.
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/clickhouse-ha?referralCode=indah&utm_medium=integration&utm_source=template&utm_campaign=generic)
+
 ## About Hosting
 
 ClickHouse HA deploys a replicated cluster on Railway's private network. Two ClickHouse server nodes store identical data using ReplicatedMergeTree tables, coordinated by a 3-node ClickHouse Keeper ensemble (Raft consensus). A Caddy proxy provides a single public HTTPS endpoint that fails over automatically when a replica goes down. The Keeper ensemble ensures metadata consistency and replication coordination. Each server node has its own persistent volume, and the Keeper ensemble has volumes for coordination logs and snapshots. Tables created with `ON CLUSTER` are automatically replicated across both nodes. ClickHouse stores analytics data in columnar format, enabling fast queries over billions of rows. The proxy routes all traffic to the healthy replica, so a single node failure does not interrupt service.
